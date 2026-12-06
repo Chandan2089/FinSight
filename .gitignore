@@ -1,0 +1,20 @@
+# Application Logs
+logs/*.log
+logs/*.log.*
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+
+# Environment Variables
+.env
+
+# Alternative Virtual Environment
+.venv/
+
+# Generated PDF Reports
+reports/*.pdf
+reports/*.pdf.*
