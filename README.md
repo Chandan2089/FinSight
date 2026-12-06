@@ -46,8 +46,22 @@ It helps users monitor income, track expenses, manage monthly budgets, analyse f
 - Track successful transaction operations.
 - Record budget updates.
 - Track PDF report generation.
-- Record application errors.
+- Record PDF report generation errors.
 - Automatically rotate large log files.
+
+## Application Screenshots
+
+### Dashboard
+![FinSight Dashboard](screenshots/dashboard.png)
+
+### Financial Analytics
+![FinSight Analytics](screenshots/analytics.png)
+
+### Transaction Management
+![FinSight Transactions](screenshots/transactions.png)
+
+### Budget Management
+![FinSight Budgets](screenshots/budgets.png)
 
 ## Technologies Used
 
@@ -58,11 +72,11 @@ It helps users monitor income, track expenses, manage monthly budgets, analyse f
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical computing |
 | Plotly | Interactive charts |
-| SymPy | Symbolic mathematics utilities |
 | Matplotlib | Data visualisation |
 | Seaborn | Statistical visualisation and heatmaps |
 | ReportLab | PDF report generation |
 | OpenPyXL | Excel file handling |
+| SymPy | Symbolic mathematics utilities used by the report generator |
 | HTML & CSS | Custom interface styling |
 | Logging | Application activity tracking |
 
@@ -87,15 +101,22 @@ FinSight/
 │   └── .gitkeep
 │
 ├── reports/
+│   └── .gitkeep
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── analytics.png
+│   ├── transactions.png
+│   └── budgets.png
 │
 ├── src/
+│   ├── analytics.py
+│   ├── budget_manager.py
 │   ├── data_generator.py
 │   ├── logger.py
+│   ├── report_generator.py
 │   ├── transaction_manager.py
-│   ├── analytics.py
-│   ├── visualizations.py
-│   ├── budget_manager.py
-│   └── report_generator.py
+│   └── visualizations.py
 │
 ├── app.py
 ├── main.py
@@ -108,15 +129,14 @@ FinSight/
 ## Installation and Setup
 
 ### Prerequisites
-
 - Python 3.10 or above
-- pip package manager
 - Git
+- pip package manager
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Chandan2089/FinSight.git
 ```
 
 ### Step 2: Navigate to the project directory
@@ -174,7 +194,6 @@ The dataset must contain these columns:
 | Payment_Method | Payment method used |
 
 ### Dataset Requirements
-
 - Column names must match the specified names.
 - Transaction types must be `Income` or `Expense`.
 - Amount values must be numeric.
@@ -197,20 +216,13 @@ logs/
 └── finsight.log
 ```
 
-The logging system includes:
-- Application startup tracking.
-- Transaction activity tracking.
-- Budget update tracking.
-- PDF report generation tracking.
-- Error recording.
-- Automatic log file rotation.
+The logging system records application startup, transaction operations, budget updates, PDF report generation and report-generation errors.
 
-Generated log files are excluded from GitHub using `.gitignore`. The `logs/.gitkeep` file preserves the directory in the repository.
+Log files are excluded from GitHub using `.gitignore`. The `logs/.gitkeep` file preserves the directory in the repository.
 
 ## Interface Design
 
 FinSight features a custom dark fintech interface with:
-
 - Charcoal and dark backgrounds.
 - Orange primary accent colour.
 - Purple secondary accent colour.
@@ -223,14 +235,12 @@ FinSight features a custom dark fintech interface with:
 ## Testing
 
 The application has undergone functional testing across all four pages:
-
 - Dashboard
 - Analytics
 - Transactions
 - Budgets
 
 The following functionality has been tested:
-
 - Financial calculations.
 - Transaction creation, editing and deletion.
 - Transaction search and filtering.
@@ -244,7 +254,6 @@ The following functionality has been tested:
 ## Future Improvements
 
 Potential future enhancements include:
-
 - Integration with additional real-world financial datasets.
 - Multi-user functionality.
 - Database integration.
